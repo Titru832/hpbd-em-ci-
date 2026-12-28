@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Lê Ngọc Kim (Em Cí) 🎂✨</title>
+  <meta name="description" content="Món quà sinh nhật kỹ thuật số dành riêng cho Lê Ngọc Kim (28/12/2002)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Mint Pixel-Art Sky & Forest Scenic Backdrop -->
+  <div class="pixel-backdrop" aria-hidden="true">
+    <div class="pixel-stars"></div>
+    <div class="pixel-clouds">
+      <div class="p-cloud c1"></div>
+      <div class="p-cloud c2"></div>
+      <div class="p-cloud c3"></div>
+    </div>
+    <div class="pixel-hills"></div>
+    <div class="pixel-forest">
+      <div class="p-tree t1 mint-tree"></div>
+      <div class="p-tree t2 teal-tree"></div>
+      <div class="p-tree t3 peach-tree"></div>
+      <div class="p-tree t4 mint-tree"></div>
+      <div class="p-tree t5 teal-tree"></div>
+    </div>
+    <div class="pixel-meadow"></div>
+  </div>
+
+  <!-- =========================================================
+       STAGE 1: BLOOMING BOUQUET INTRO
+       ========================================================= -->
+  <section id="stage-intro" class="stage stage-active" aria-label="Mở quà sinh nhật">
+    <div class="intro-card retro-window">
+      <div class="retro-titlebar">
+        <span class="titlebar-dots"><i></i><i></i><i></i></span>
+        <span class="titlebar-text">gift_for_em_ci.exe</span>
+        <span class="titlebar-badge">28.12</span>
+      </div>
+      <div class="intro-body">
+        <div class="pixel-bouquet-wrap" id="btn-open-bouquet" role="button" tabindex="0" aria-label="Chạm để mở quà">
+          <!-- Custom Pixel-Art Mint & Peach Bouquet SVG -->
+          <svg class="pixel-bouquet" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Sparkles -->
+            <rect x="10" y="8" width="2" height="2" fill="#ffd166" class="twinkle" />
+            <rect x="52" y="10" width="2" height="2" fill="#ff9ebb" class="twinkle d2" />
+            <rect x="31" y="4" width="2" height="2" fill="#4ecdc4" class="twinkle d3" />
+            <!-- Leaves -->
+            <rect x="14" y="24" width="6" height="6" fill="#43b581" />
+            <rect x="44" y="24" width="6" height="6" fill="#43b581" />
+            <rect x="20" y="28" width="24" height="6" fill="#2e9e6b" />
+            <!-- Left Rose (Peach) -->
+            <rect x="16" y="16" width="10" height="10" fill="#ff9e80" />
+            <rect x="18" y="14" width="6" height="2" fill="#ffb8a2" />
+            <rect x="18" y="18" width="6" height="6" fill="#ff7043" />
+            <rect x="20" y="20" width="2" height="2" fill="#ffd8cc" />
+            <!-- Center Flower (Pink) -->
+            <rect x="26" y="10" width="12" height="12" fill="#ff8fab" />
+            <rect x="28" y="8" width="8" height="2" fill="#ffb3c6" />
+            <rect x="28" y="12" width="8" height="8" fill="#fb6f92" />
+            <rect x="30" y="14" width="4" height="4" fill="#ffe5ec" />
+            <!-- Right Flower (Mint Blossom) -->
+            <rect x="38" y="16" width="10" height="10" fill="#64dfdf" />
+            <rect x="40" y="14" width="6" height="2" fill="#a8f0eb" />
+            <rect x="40" y="18" width="6" height="6" fill="#38b2ac" />
+            <rect x="42" y="20" width="2" height="2" fill="#e6fffa" />
+            <!-- Wrapping Paper (Cream & Mint) -->
+            <polygon points="18,32 46,32 38,54 26,54" fill="#fff8ec" />
+            <rect x="20" y="32" width="24" height="4" fill="#d8f8ec" />
+            <rect x="22" y="36" width="20" height="4" fill="#fff8ec" />
+            <rect x="24" y="40" width="16" height="4" fill="#f6ebd8" />
+            <rect x="26" y="44" width="12" height="6" fill="#fff8ec" />
+            <rect x="28" y="50" width="8" height="6" fill="#d8f8ec" />
+            <!-- Ribbon Bow -->
+            <rect x="24" y="42" width="16" height="4" fill="#ff8fab" />
+            <rect x="29" y="40" width="6" height="8" fill="#fb6f92" />
+            <rect x="26" y="46" width="3" height="6" fill="#ff8fab" />
+            <rect x="35" y="46" width="3" height="6" fill="#ff8fab" />
+          </svg>
+          <span class="tap-pill">✨ Chạm để mở quà ✨</span>
+        </div>
+        <h1 class="intro-title">Dành tặng em Cí 🎀</h1>
+        <p class="intro-sub">Một hộp quà sinh nhật nhỏ cho ngày <strong>28/12/2002</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: PLAYFUL "MAKE A WISH?" DIALOG
+       ========================================================= -->
+  <section id="stage-wish" class="stage" aria-label="Câu hỏi điều ước sinh nhật">
+    <div class="wish-dialog retro-window">
+      <div class="retro-titlebar">
+        <span class="titlebar-dots"><i></i><i></i><i></i></span>
+        <span class="titlebar-text" id="wish-titlebar">birthday_wish.exe</span>
+        <span class="titlebar-badge">?</span>
+      </div>
+      <div class="wish-body">
+        <div class="mini-cake-icon" aria-hidden="true">🎂</div>
+        <h2 class="wish-heading" id="wish-heading">Em Cí ơi, em có muốn ước một điều ước sinh nhật không?</h2>
+        <p class="wish-desc" id="wish-desc">Nhắm mắt lại 3 giây rồi chọn đáp án thật lòng nhó!</p>
+        <div class="wish-actions" id="wish-actions">
+          <button type="button" class="retro-btn btn-mint" id="btn-wish-yes">Có ạ! ✨</button>
+          <button type="button" class="retro-btn btn-soft" id="btn-wish-no">Không đâu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: MAIN MINT BIRTHDAY WORLD
+       ========================================================= -->
+  <main id="stage-world" class="stage" aria-label="Trang sinh nhật Lê Ngọc Kim">
+    <!-- Floating Mini Music Player Pill -->
+    <header class="floating-topbar">
+      <div class="mini-player-pill">
+        <button type="button" class="pill-play-btn" id="pill-toggle-btn" aria-label="Phát hoặc tạm dừng nhạc">▶</button>
+        <div class="pill-track-info">
+          <span class="pill-dot" id="pill-live-dot"></span>
+          <span class="pill-track-text" id="pill-track-text">Chọn bài hát cho em Cí ♪</span>
+        </div>
+        <a href="#sec-cake" class="pill-jump-cake" title="Đi thổi nến">🎂 Thổi nến</a>
+      </div>
+    </header>
+
+    <div class="world-container">
+      <!-- HERO BANNER -->
+      <section class="hero-banner" id="sec-hero">
+        <div class="floating-balloons" aria-hidden="true">
+          <span class="balloon b1">🎈</span>
+          <span class="balloon b2">🎀</span>
+          <span class="balloon b3">✨</span>
+          <span class="balloon b4">🎈</span>
+        </div>
+        <div class="hero-pill">28 • 12 • 2002 — HAPPY 24TH BIRTHDAY</div>
+        <h1 class="hero-title">Happy Birthday,<br /><span>Lê Ngọc Kim!</span></h1>
+        <p class="hero-subtitle">Chào mừng <strong>em Cí</strong> đến với góc nhỏ kỷ niệm màu xanh mint dành riêng cho em 🌿🎂</p>
+        <nav class="quick-dock" aria-label="Điều hướng nhanh">
+          <a href="#sec-music" class="dock-btn">🎵 Nhạc</a>
+          <a href="#sec-book" class="dock-btn">📸 Album ảnh</a>
+          <a href="#sec-letter" class="dock-btn">💌 Lá thư</a>
+          <a href="#sec-map" class="dock-btn">🗺️ Kỷ niệm</a>
+          <a href="#sec-cake" class="dock-btn dock-highlight">🎂 Thổi nến</a>
+        </nav>
+      </section>
+
+      <!-- WINDOW 1: SONGS FOR EM CÍ -->
+      <section class="retro-window window-section" id="sec-music">
+        <div class="retro-titlebar">
+          <span class="titlebar-dots"><i></i><i></i><i></i></span>
+          <span class="titlebar-text">Songs_for_em_Ci.mp3</span>
+          <span class="titlebar-badge">♫</span>
+        </div>
+        <div class="window-content music-layout">
+          <div class="vinyl-col">
+            <div class="vinyl-stage">
+              <div class="vinyl-disc" id="vinyl-disc">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-label">
+                  <span>Cí</span>
+                  <small>28.12</small>
+                </div>
+              </div>
+              <div class="vinyl-arm" id="vinyl-arm"></div>
+            </div>
+            <div class="now-playing-box">
+              <div class="np-label">NOW PLAYING</div>
+              <div class="np-title" id="np-title">Đa Đoan — MAD LONG</div>
+              <div class="np-controls">
+                <button type="button" class="retro-btn btn-sm" id="btn-prev-track" aria-label="Bài trước">⏮</button>
+                <button type="button" class="retro-btn btn-mint btn-sm" id="btn-play-current">▶ Phát nhạc</button>
+                <button type="button" class="retro-btn btn-sm" id="btn-next-track" aria-label="Bài tiếp theo">⏭</button>
+              </div>
+            </div>
+            <!-- Embedded YouTube / 8-bit Visual Frame -->
+            <div class="media-embed-frame">
+              <div id="yt-embed-wrap" class="yt-embed-wrap">
+                <iframe
+                  id="yt-iframe"
+                  src="https://www.youtube.com/embed/FyHzDUe4SK4?rel=0"
+                  title="YouTube music player"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div id="chiptune-visual" class="chiptune-visual hidden">
+                <div class="eq-bars" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <p>🎂 Happy Birthday (8-bit Mint Synth) 🎶</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="playlist-col">
+            <h2 class="sec-heading">Playlist em Cí thích 🎧</h2>
+            <p class="sec-note">Bấm vào từng bài để phát ngay trong khung phát nhạc nhé!</p>
+            <ul class="track-list" id="track-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- WINDOW 2: CÍ'S BIRTHDAY BOOK (POLAROID SCRAPBOOK) -->
+      <section class="retro-window window-section" id="sec-book">
+        <div class="retro-titlebar">
+          <span class="titlebar-dots"><i></i><i></i><i></i></span>
+          <span class="titlebar-text">Em_Ci_Birthday_Book.album</span>
+          <span class="titlebar-badge">14 ảnh</span>
+        </div>
+        <div class="window-content">
+          <div class="section-header-row">
+            <div>
+              <h2 class="sec-heading">Cí's Birthday Book 📸</h2>
+              <p class="sec-note">14 khoảnh khắc siêu đáng yêu — bấm vào từng tấm ảnh để xem rõ hơn nha!</p>
+            </div>
+            <button type="button" class="retro-btn btn-soft btn-sm" id="btn-shuffle-photos">🔀 Xáo nhẹ ảnh</button>
+          </div>
+          <div class="polaroid-grid" id="polaroid-grid"></div>
+        </div>
+      </section>
+
+      <!-- WINDOW 3: TYPED PERSONALIZED LETTER -->
+      <section class="retro-window window-section" id="sec-letter">
+        <div class="retro-titlebar">
+          <span class="titlebar-dots"><i></i><i></i><i></i></span>
+          <span class="titlebar-text">thu_gui_em_ci.txt — Notepad</span>
+          <span class="titlebar-badge">💌</span>
+        </div>
+        <div class="window-content letter-wrap">
+          <div class="notepad-toolbar">
+            <span>File</span><span>Edit</span><span>Love</span><span>28/12/2002</span>
+            <button type="button" class="mini-link-btn" id="btn-replay-letter">↻ Gõ lại thư</button>
+          </div>
+          <div class="letter-paper">
+            <div class="letter-date">Ngày 28 tháng 12 — Gửi Lê Ngọc Kim (em Cí) 🌿</div>
+            <div class="letter-body" id="letter-body" aria-live="polite"></div>
+            <span class="type-cursor" id="letter-cursor" aria-hidden="true">▌</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- WINDOW 4: MEMORY MAP & EM CÍ PORTRAIT CARD -->
+      <section class="two-col-grid" id="sec-map">
+        <!-- Memory Map Widget -->
+        <div class="retro-window">
+          <div class="retro-titlebar">
+            <span class="titlebar-dots"><i></i><i></i><i></i></span>
+            <span class="titlebar-text">memory_map.pin</span>
+            <span class="titlebar-badge">📍</span>
+          </div>
+          <div class="window-content">
+            <h2 class="sec-heading">Bản đồ kỷ niệm 🗺️</h2>
+            <p class="sec-note">Chạm vào các điểm ghim màu hồng để mở lại từng mảnh ký ức!</p>
+            <div class="pixel-map-board" id="pixel-map-board">
+              <!-- Stylized Mint Pixel Map SVG -->
+              <svg class="map-svg" viewBox="0 0 320 200" shape-rendering="crispEdges" aria-hidden="true">
+                <rect width="320" height="200" fill="#d9f7ea" />
+                <!-- River -->
+                <path d="M0,130 Q80,100 150,135 T320,115 L320,145 Q240,165 150,160 T0,155 Z" fill="#9ae6d4" />
+                <!-- Mint Parks -->
+                <rect x="20" y="20" width="70" height="45" fill="#b7f0d4" />
+                <rect x="210" y="25" width="85" height="55" fill="#b7f0d4" />
+                <rect x="115" y="145" width="90" height="40" fill="#b7f0d4" />
+                <!-- Dotted Journey Path -->
+                <path d="M55,55 L145,82 L245,58 L255,148 L85,155" fill="none" stroke="#2d5a4c" stroke-width="3" stroke-dasharray="6 6" />
+              </svg>
+              <!-- Interactive Pins injected by JS -->
+            </div>
+            <div class="map-preview-bar" id="map-preview-bar">
+              <img id="map-preview-img" src="images/photo-14.jpg" alt="Kỷ niệm của hai đứa" />
+              <div>
+                <strong id="map-preview-title">Khoảnh khắc thật đẹp</strong>
+                <p id="map-preview-caption">Bấm vào từng ghim trên bản đồ để xem ảnh nha ✨</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Couple / Birthday Girl Card -->
+        <div class="retro-window">
+          <div class="retro-titlebar">
+            <span class="titlebar-dots"><i></i><i></i><i></i></span>
+            <span class="titlebar-text">em_ci_profile.card</span>
+            <span class="titlebar-badge">♥</span>
+          </div>
+          <div class="window-content portrait-card-body">
+            <div class="portrait-ring-wrap">
+              <!-- Pixel Party Hat SVG -->
+              <svg class="pixel-party-hat" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="14" y="2" width="4" height="4" fill="#ffd166" />
+                <rect x="13" y="6" width="6" height="4" fill="#ff8fab" />
+                <rect x="11" y="10" width="10" height="4" fill="#64dfdf" />
+                <rect x="9" y="14" width="14" height="4" fill="#ff8fab" />
+                <rect x="7" y="18" width="18" height="4" fill="#ffd166" />
+                <rect x="5" y="22" width="22" height="4" fill="#43b581" />
+              </svg>
+              <img src="images/photo-09.jpg" alt="Em Cí đáng yêu" class="portrait-avatar" />
+            </div>
+            <h3 class="portrait-name">Lê Ngọc Kim</h3>
+            <p class="portrait-bday">🎂 28 / 12 / 2002</p>
+            <div class="trait-cloud">
+              <span class="trait-pill t-mint">dễ thương</span>
+              <span class="trait-pill t-peach">tích cực</span>
+              <span class="trait-pill t-pink">hay cười</span>
+              <span class="trait-pill t-yellow">ấm áp</span>
+              <span class="trait-pill t-mint">xinh đẹp</span>
+              <span class="trait-pill t-peach">bình an</span>
+              <span class="trait-pill t-pink">tuyệt vời</span>
+              <span class="trait-pill t-yellow">ái nhì ô ♥</span>
+            </div>
+            <p class="portrait-quote">“Make a wish, điều ước của em đang trở thành sự thật rồi đó ✨”</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- WINDOW 5: INTERACTIVE BLOW-OUT-THE-CANDLES CAKE -->
+      <section class="retro-window window-section cake-window" id="sec-cake">
+        <div class="retro-titlebar">
+          <span class="titlebar-dots"><i></i><i></i><i></i></span>
+          <span class="titlebar-text">blow_the_candles.exe</span>
+          <span class="titlebar-badge">🎂</span>
+        </div>
+        <div class="window-content cake-stage">
+          <h2 class="sec-heading">Ước một điều rồi thổi tắt nến nào em Cí! 🕯️✨</h2>
+          <p class="sec-note" id="cake-status-text">
+            Bật micro và <strong>thổi nhẹ vào điện thoại/máy tính</strong>, hoặc bấm nút thổi nến bên dưới nhé!
+          </p>
+
+          <div class="pixel-cake-scene" id="cake-scene">
+            <!-- Interactive Pixel Cake with 3 Candles -->
+            <div class="candles-row" id="candles-row">
+              <div class="candle">
+                <div class="flame" data-candle="0"></div>
+                <div class="smoke"></div>
+                <div class="candle-body c-pink"></div>
+              </div>
+              <div class="candle candle-tall">
+                <div class="flame" data-candle="1"></div>
+                <div class="smoke"></div>
+                <div class="candle-body c-mint"></div>
+              </div>
+              <div class="candle">
+                <div class="flame" data-candle="2"></div>
+                <div class="smoke"></div>
+                <div class="candle-body c-yellow"></div>
+              </div>
+            </div>
+            <div class="cake-top-tier">
+              <div class="icing-drips"></div>
+              <span class="cake-age-tag">24</span>
+            </div>
+            <div class="cake-bottom-tier">
+              <div class="icing-drips drips-2"></div>
+              <div class="cake-berries">🍓 🌿 🍓 🌿 🍓</div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <!-- Blow Meter -->
+          <div class="blow-meter-wrap" id="blow-meter-wrap">
+            <span class="meter-label">Lực thổi:</span>
+            <div class="meter-track">
+              <div class="meter-fill" id="meter-fill"></div>
+            </div>
+          </div>
+
+          <!-- Cake Controls -->
+          <div class="cake-controls">
+            <button type="button" class="retro-btn btn-mint" id="btn-enable-mic">🎤 Bật Micro để thổi nến</button>
+            <button type="button" class="retro-btn btn-pink" id="btn-manual-blow">💨 Bấm để thổi tắt nến</button>
+            <button type="button" class="retro-btn btn-soft hidden" id="btn-relight">🕯️ Thắp lại nến</button>
+          </div>
+
+          <div class="wish-granted-banner hidden" id="wish-granted-banner">
+            🎉 <strong>Chúc mừng sinh nhật Lê Ngọc Kim!</strong> Điều ước tuổi 24 của em Cí chắc chắn sẽ thành hiện thực! Áí nhì ô &lt;3 &lt;3 &lt;3 🎉
+          </div>
+        </div>
+      </section>
+
+      <footer class="world-footer">
+        <p>Made with 💚 in Mint Pixel World — Dành tặng riêng cho <strong>Lê Ngọc Kim (em Cí)</strong> • 28/12/2002</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+    <div class="lightbox-card retro-window">
+      <div class="retro-titlebar">
+        <span class="titlebar-dots"><i></i><i></i><i></i></span>
+        <span class="titlebar-text" id="lb-title">photo.jpg</span>
+        <button type="button" class="lb-close-btn" id="lb-close" aria-label="Đóng">✕</button>
+      </div>
+      <div class="lb-body">
+        <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Ảnh trước">◀</button>
+        <img id="lb-img" src="" alt="Ảnh kỷ niệm em Cí" />
+        <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Ảnh tiếp theo">▶</button>
+      </div>
+      <div class="lb-caption" id="lb-caption"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
