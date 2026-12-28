@@ -181,17 +181,37 @@ btnWishNo.addEventListener('click', () => {
   }
 });
 
+const ribbonStack = document.getElementById('ribbon-stack');
+
+function playRibbonReveal() {
+  if (!ribbonStack) return;
+  ribbonStack.classList.remove('revealed');
+  void ribbonStack.offsetWidth;
+  ribbonStack.classList.add('revealed');
+}
+
+if (ribbonStack) {
+  ribbonStack.querySelectorAll('.ribbon-banner').forEach((banner) => {
+    banner.addEventListener('click', () => {
+      launchConfetti(45);
+      playCelebrationChime();
+    });
+  });
+}
+
 btnWishYes.addEventListener('click', () => {
-  launchConfetti(120);
+  launchConfetti(140);
+  playCelebrationChime();
   showStage(stageWorld);
+  playRibbonReveal();
   startLetterTypewriter();
 });
 
-// ---------- MUSIC PLAYER (YOUTUBE + 8-BIT CHIPTUNE) ----------
+// ---------- MUSIC PLAYER (AUDIO-ONLY YOUTUBE + 8-BIT CHIPTUNE) ----------
 const trackListEl = document.getElementById('track-list');
-const ytEmbedWrap = document.getElementById('yt-embed-wrap');
 const ytIframe = document.getElementById('yt-iframe');
-const chiptuneVisual = document.getElementById('chiptune-visual');
+const eqBars = document.getElementById('eq-bars');
+const waveStatus = document.getElementById('wave-status');
 const npTitle = document.getElementById('np-title');
 const pillTrackText = document.getElementById('pill-track-text');
 const pillLiveDot = document.getElementById('pill-live-dot');
@@ -278,9 +298,16 @@ function updatePlayerUI() {
 
   vinylDisc.classList.toggle('spinning', isPlaying);
   vinylArm.classList.toggle('active', isPlaying);
+  eqBars.classList.toggle('playing', isPlaying);
   pillLiveDot.classList.toggle('playing', isPlaying);
   pillToggleBtn.textContent = isPlaying ? '❚❚' : '▶';
   btnPlayCurrent.textContent = isPlaying ? '❚❚ Tạm dừng' : '▶ Phát nhạc';
+
+  if (isPlaying) {
+    waveStatus.innerHTML = `🎶 Đang phát: <strong>${track.title}</strong>`;
+  } else {
+    waveStatus.innerHTML = 'Bấm <strong>▶ Phát nhạc</strong> hoặc chọn bài bên cạnh nhé ♪';
+  }
 
   document.querySelectorAll('.track-item').forEach((el, idx) => {
     el.classList.toggle('active', idx === currentTrackIdx);
@@ -294,13 +321,11 @@ function selectTrack(idx, autoPlay = true) {
   isPlaying = autoPlay;
 
   if (track.type === 'youtube') {
-    chiptuneVisual.classList.add('hidden');
-    ytEmbedWrap.classList.remove('hidden');
-    ytIframe.src = `https://www.youtube.com/embed/${track.videoId}?rel=0${autoPlay ? '&autoplay=1' : ''}`;
+    ytIframe.src = autoPlay
+      ? `https://www.youtube.com/embed/${track.videoId}?autoplay=1&rel=0`
+      : 'about:blank';
   } else {
     ytIframe.src = 'about:blank';
-    ytEmbedWrap.classList.add('hidden');
-    chiptuneVisual.classList.remove('hidden');
     if (autoPlay) playChiptuneLoop(0);
   }
   updatePlayerUI();
@@ -311,13 +336,11 @@ function togglePlayPause() {
   if (isPlaying) {
     isPlaying = false;
     stopChiptune();
-    if (track.type === 'youtube') {
-      ytIframe.src = `https://www.youtube.com/embed/${track.videoId}?rel=0`;
-    }
+    ytIframe.src = 'about:blank';
   } else {
     isPlaying = true;
     if (track.type === 'youtube') {
-      ytIframe.src = `https://www.youtube.com/embed/${track.videoId}?rel=0&autoplay=1`;
+      ytIframe.src = `https://www.youtube.com/embed/${track.videoId}?autoplay=1&rel=0`;
     } else {
       playChiptuneLoop(0);
     }
